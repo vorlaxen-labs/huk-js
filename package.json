@@ -1,6 +1,6 @@
 {
   "name": "@vorlaxen-labs/huk-js",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "HuK: zero-dependency, tree-shakable TypeScript utilities for Node, browsers, and SSR — slugify (Turkish-aware), validation, masking, crypto, debounce, SSR-safe storage.",
   "author": "Vorlaxen Labs",
   "license": "MIT",
