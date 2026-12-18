@@ -24,4 +24,5 @@ Import the root package or a subpath; each subpath maps to one module entry in `
 - [Contributing](../CONTRIBUTING.md)
 - [Code of conduct](../CODE_OF_CONDUCT.md)
 - [Security](../SECURITY.md)
+- [Support](../.github/SUPPORT.md)
 - [Changelog](../CHANGELOG.md)

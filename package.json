@@ -108,6 +108,46 @@
       "types": "./dist/modules/is/index.d.ts",
       "import": "./dist/modules/is/index.js",
       "require": "./dist/modules/is/index.cjs"
+    },
+    "./tr": {
+      "types": "./dist/modules/locales/tr-TR/index.d.ts",
+      "import": "./dist/modules/locales/tr-TR/index.js",
+      "require": "./dist/modules/locales/tr-TR/index.cjs"
+    },
+    "./locales/tr-TR": {
+      "types": "./dist/modules/locales/tr-TR/index.d.ts",
+      "import": "./dist/modules/locales/tr-TR/index.js",
+      "require": "./dist/modules/locales/tr-TR/index.cjs"
+    },
+    "./url": {
+      "types": "./dist/modules/url/index.d.ts",
+      "import": "./dist/modules/url/index.js",
+      "require": "./dist/modules/url/index.cjs"
+    },
+    "./result": {
+      "types": "./dist/modules/result/index.d.ts",
+      "import": "./dist/modules/result/index.js",
+      "require": "./dist/modules/result/index.cjs"
+    },
+    "./async": {
+      "types": "./dist/modules/async/index.d.ts",
+      "import": "./dist/modules/async/index.js",
+      "require": "./dist/modules/async/index.cjs"
+    },
+    "./cache": {
+      "types": "./dist/modules/cache/index.d.ts",
+      "import": "./dist/modules/cache/index.js",
+      "require": "./dist/modules/cache/index.cjs"
+    },
+    "./events": {
+      "types": "./dist/modules/events/index.d.ts",
+      "import": "./dist/modules/events/index.js",
+      "require": "./dist/modules/events/index.cjs"
+    },
+    "./color": {
+      "types": "./dist/modules/color/index.d.ts",
+      "import": "./dist/modules/color/index.js",
+      "require": "./dist/modules/color/index.cjs"
     }
   },
   "typesVersions": {
@@ -138,6 +178,30 @@
       ],
       "is": [
         "./dist/modules/is/index.d.ts"
+      ],
+      "tr": [
+        "./dist/modules/locales/tr-TR/index.d.ts"
+      ],
+      "locales/tr-TR": [
+        "./dist/modules/locales/tr-TR/index.d.ts"
+      ],
+      "url": [
+        "./dist/modules/url/index.d.ts"
+      ],
+      "result": [
+        "./dist/modules/result/index.d.ts"
+      ],
+      "async": [
+        "./dist/modules/async/index.d.ts"
+      ],
+      "cache": [
+        "./dist/modules/cache/index.d.ts"
+      ],
+      "events": [
+        "./dist/modules/events/index.d.ts"
+      ],
+      "color": [
+        "./dist/modules/color/index.d.ts"
       ],
       "*": [
         "./dist/index.d.ts"

@@ -1,19 +1,66 @@
 name: Bug report
-description: Report incorrect behavior
+description: Something is wrong in a utility module
+title: "[bug]: "
 labels: ["bug"]
 body:
-  - type: textarea
-    id: description
+  - type: markdown
     attributes:
-      label: What happened?
-    validations:
-      required: true
+      value: |
+        Thanks for the report. Security problems go to [private vulnerability reporting](https://github.com/vorlaxen-labs/huk-js/security/advisories/new), not this form.
+
   - type: input
     id: version
     attributes:
       label: Package version
-      placeholder: e.g. 2.0.0
-  - type: textarea
-    id: repro
+      description: Output of `npm ls @vorlaxen-labs/huk-js`, or the git revision if you are on a checkout.
+      placeholder: "2.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
     attributes:
-      label: Minimal reproduction
+      label: Module
+      options:
+        - string
+        - number
+        - date
+        - array
+        - object
+        - storage
+        - crypto
+        - fn
+        - is
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A short script that shows the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Node 22.x, or browser / SSR"
+    validations:
+      required: false

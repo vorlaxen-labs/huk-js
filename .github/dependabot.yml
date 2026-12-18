@@ -4,14 +4,20 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
     open-pull-requests-limit: 10
     groups:
       dev-dependencies:
+        dependency-type: development
         patterns:
           - "*"
-        dependency-type: development
+    labels:
+      - dependencies
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    labels:
+      - dependencies

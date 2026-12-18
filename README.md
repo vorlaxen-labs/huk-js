@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@vorlaxen-labs/huk-js)](https://www.npmjs.com/package/@vorlaxen-labs/huk-js)
 [![npm downloads](https://img.shields.io/npm/dm/@vorlaxen-labs/huk-js)](https://www.npmjs.com/package/@vorlaxen-labs/huk-js)
 [![CI](https://img.shields.io/github/actions/workflow/status/vorlaxen-labs/huk-js/ci.yml?branch=main&label=CI)](https://github.com/vorlaxen-labs/huk-js/actions/workflows/ci.yml)
+[![OpenSSF Baseline Level 1](https://www.bestpractices.dev/projects/16113/baseline)](https://www.bestpractices.dev/en/projects/16113/baseline-1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5%2B-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node](https://img.shields.io/badge/Node.js-18%2B-green?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -112,20 +113,25 @@ const save = fn.debounce(() => {}, 300);
 | [Production](docs/production.md) | SSR, storage, crypto runtime |
 | [Publishing](docs/PUBLISHING.md) | CI and npm release (maintainers) |
 
-**Links**
-
 - npm: [`@vorlaxen-labs/huk-js`](https://www.npmjs.com/package/@vorlaxen-labs/huk-js)
-- Issues: [github.com/vorlaxen-labs/huk-js/issues](https://github.com/vorlaxen-labs/huk-js/issues)
-- Discussions: [github.com/vorlaxen-labs/huk-js/discussions](https://github.com/vorlaxen-labs/huk-js/discussions)
-- Changelog: [GitHub Releases](https://github.com/vorlaxen-labs/huk-js/releases)
-
-## Contributing
-
-We welcome bug reports, docs improvements, and focused PRs. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- Repository: [github.com/vorlaxen-labs/huk-js](https://github.com/vorlaxen-labs/huk-js)
+- OpenSSF Baseline Level 1: [project 16113](https://www.bestpractices.dev/en/projects/16113/baseline-1) (criteria v2026.08.28)
+- Security reports: [SECURITY.md](SECURITY.md)
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Security
 
-Report vulnerabilities via [GitHub Security Advisories](https://github.com/vorlaxen-labs/huk-js/security/advisories/new). See [SECURITY.md](SECURITY.md).
+Report vulnerabilities in private. See [SECURITY.md](SECURITY.md). Do not open a public issue for a security problem.
+
+HTML escaping, display masking, hashing, and SSR storage limits are described in that file and in [docs/production.md](docs/production.md).
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Questions that are not bugs go through the [issue templates](https://github.com/vorlaxen-labs/huk-js/issues/new/choose).
+
+## For maintainers
+
+Automated npm publish from `main` is described in [docs/PUBLISHING.md](docs/PUBLISHING.md) (GitHub Actions trusted publishing; no `.env` required in CI).
 
 ## License
 

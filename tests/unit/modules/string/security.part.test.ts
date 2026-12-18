@@ -20,6 +20,10 @@ describe('string — security.part', () => {
     expect(typeof random).toBe('string');
   });
 
+  test('mask: should hide every character when both ends are zero', () => {
+    expect(HuK.string.mask('secret', { visibleStart: 0, visibleEnd: 0 })).toBe('******');
+  });
+
   test('escapeHtml: should prevent XSS by escaping tags', () => {
     const safe = HuK.string.escapeHtml('<script>alert("xss")</script>');
     expect(safe).not.toContain('<script>');

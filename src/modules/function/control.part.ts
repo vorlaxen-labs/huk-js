@@ -1,3 +1,11 @@
+export type RetryOptions = {
+  attempts?: number;
+  delayMs?: number;
+  backoff?: number;
+  jitter?: boolean;
+  signal?: AbortSignal;
+};
+
 export class Control {
   public static once<T extends (...args: any[]) => any>(fn: T) {
     let called = false;
@@ -24,15 +32,43 @@ export class Control {
 
   public static async retry<T>(
     fn: () => Promise<T>,
-    attempts: number = 3,
+    attemptsOrOptions: number | RetryOptions = 3,
     delayMs: number = 300
   ): Promise<T> {
-    for (let i = 0; i < attempts; i++) {
+    const opts: RetryOptions =
+      typeof attemptsOrOptions === 'number'
+        ? { attempts: attemptsOrOptions, delayMs }
+        : attemptsOrOptions;
+
+    const maxAttempts = opts.attempts ?? 3;
+    const baseDelay = opts.delayMs ?? 300;
+    const backoff = opts.backoff ?? 1;
+    const jitter = opts.jitter ?? false;
+    const signal = opts.signal;
+
+    for (let i = 0; i < maxAttempts; i++) {
+      if (signal?.aborted) {
+        throw signal.reason ?? new Error('Aborted');
+      }
       try {
         return await fn();
       } catch (e) {
-        if (i === attempts - 1) throw e;
-        await new Promise((resolve) => setTimeout(resolve, delayMs));
+        if (i === maxAttempts - 1) throw e;
+        let wait = baseDelay * Math.pow(backoff, i);
+        if (jitter) {
+          wait = Math.round(wait * (0.5 + Math.random() * 0.5));
+        }
+        await new Promise((resolve, reject) => {
+          const id = setTimeout(resolve, wait);
+          signal?.addEventListener(
+            'abort',
+            () => {
+              clearTimeout(id);
+              reject(signal.reason ?? new Error('Aborted'));
+            },
+            { once: true }
+          );
+        });
       }
     }
     throw new Error('HuK fn.retry: unreachable');

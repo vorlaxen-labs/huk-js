@@ -1,14 +1,21 @@
 ## Summary
 
-<!-- What changed and why? -->
+<!-- What changed and why (1–3 sentences). -->
 
-## Related
+## Type of change
 
-<!-- Fixes #123, discussion link, etc. -->
+- [ ] Bug fix
+- [ ] Feature
+- [ ] Documentation only
+- [ ] CI / release tooling
 
-## Test plan
+## Checklist
 
-- [ ] `npm run lint`
-- [ ] `npm run build`
-- [ ] `npm test`
-- [ ] Docs updated (if public API changed)
+- [ ] `npm run lint` and `npm test` pass locally (or I explain why not)
+- [ ] User-facing behavior is documented in `docs/` or `README.md` when it changes
+- [ ] The commit title follows Conventional Commits (`fix:`, `feat:`, `feat!:`)
+- [ ] No secrets, tokens, or `.env` files are included
+
+## Related issues
+
+<!-- Fixes #123 -->

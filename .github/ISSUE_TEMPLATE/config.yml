@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Ask a question
-    url: https://github.com/vorlaxen-labs/huk-js/discussions/categories/q-a
-    about: Usage help and design questions
-  - name: Security advisory
+  - name: Security vulnerability
     url: https://github.com/vorlaxen-labs/huk-js/security/advisories/new
-    about: Report a vulnerability privately
+    about: Report a vulnerability in private. Do not open a public issue.
+  - name: Documentation
+    url: https://github.com/vorlaxen-labs/huk-js/tree/main/docs
+    about: Install, exports, and production behavior
   - name: npm package
     url: https://www.npmjs.com/package/@vorlaxen-labs/huk-js
-    about: Install and version history on npm
+    about: Published versions of @vorlaxen-labs/huk-js

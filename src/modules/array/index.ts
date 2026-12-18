@@ -8,10 +8,25 @@ const Utils     = createModule(arrayUtils);
 export const array = { ...Transform, ...Utils };
 
 export type ArrayModule = typeof array;
+export type { PaginateResult } from './utils.part';
 
 export const {
   // transform
-  compact, unique, flatten, shuffle,
+  compact,
+  unique,
+  uniqueBy,
+  flatten,
+  chunk,
+  shuffle,
+  sortBy,
   // utils
-  first, last, groupBy
+  first,
+  last,
+  sample,
+  groupBy,
+  keyBy,
+  partition,
+  difference,
+  intersection,
+  paginate,
 } = array;

@@ -11,11 +11,11 @@ export const date = { ...Validation, ...Transform, ...Format };
 
 export const {
     // validation
-    isValid, isLeapYear, isBefore, isAfter, isSameDay, isWeekend, isToday,
+    isValid, isLeapYear, isBefore, isAfter, isSameDay, isWeekend, isToday, isBetween,
     // transform
-    add, subtract, startOf,
+    add, subtract, startOf, endOf, addBusinessDays,
     // format
-    format, toISODate, relative
+    format, toISODate, relative, diff, formatDuration
 } = date;
 
 export type DateModule = typeof date;

@@ -65,4 +65,48 @@ export class StringTransform {
   public static interpolate = (template: string, values: Record<string, any>) => {
     return template.replace(/{(\w+)}/g, (_, key) => values[key] ?? `{${key}}`);
   };
+
+  public static toKebabCase(str: string): string {
+    return str
+      .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+      .replace(/[\s_]+/g, '-')
+      .toLowerCase()
+      .replace(/^-+|-+$/g, '');
+  }
+
+  public static toSnakeCase(str: string): string {
+    return str
+      .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+      .replace(/[\s-]+/g, '_')
+      .toLowerCase()
+      .replace(/^_+|_+$/g, '');
+  }
+
+  public static initials(str: string, maxLength: number = 2): string {
+    return str
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, maxLength)
+      .map((w) => w.charAt(0).toUpperCase())
+      .join('');
+  }
+
+  public static levenshtein(a: string, b: string): number {
+    const m = a.length;
+    const n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    const dp: number[] = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      let prev = dp[0];
+      dp[0] = i;
+      for (let j = 1; j <= n; j++) {
+        const temp = dp[j];
+        dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]);
+        prev = temp;
+      }
+    }
+    return dp[n];
+  }
 }

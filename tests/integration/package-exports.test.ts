@@ -14,4 +14,15 @@ describe('package subpath exports (source)', () => {
   test('is subpath', () => {
     expect(is.string('x')).toBe(true);
   });
+
+  test('locales/tr-TR subpath is configured in package.json', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const pkg = require('../../package.json');
+    expect(pkg.exports['./locales/tr-TR']).toEqual({
+      types: './dist/modules/locales/tr-TR/index.d.ts',
+      import: './dist/modules/locales/tr-TR/index.js',
+      require: './dist/modules/locales/tr-TR/index.cjs',
+    });
+    expect(pkg.typesVersions['*']['locales/tr-TR']).toEqual(['./dist/modules/locales/tr-TR/index.d.ts']);
+  });
 });

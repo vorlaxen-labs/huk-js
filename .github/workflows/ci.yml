@@ -25,11 +25,11 @@ jobs:
       - name: Run linter
         run: npm run lint
 
-      - name: Build library
-        run: npm run build
-
       - name: Run tests
         run: npm test
+
+      - name: Build library
+        run: npm run build
 
       - name: Verify publish tarball
         run: npm pack --dry-run

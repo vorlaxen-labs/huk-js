@@ -1,47 +1,52 @@
-# Contributing to HuK
+# Contributing
 
-Thank you for helping improve **@vorlaxen-labs/huk-js**. This project targets small, focused utilities with strong typing and predictable behavior in Node and browsers.
+Thank you for improving HuK (`@vorlaxen-labs/huk-js`).
 
-## Before you start
+**Support:** [GitHub issues](https://github.com/vorlaxen-labs/huk-js/issues/new/choose) · [SECURITY.md](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
-- Search [existing issues](https://github.com/vorlaxen-labs/huk-js/issues) and [discussions](https://github.com/vorlaxen-labs/huk-js/discussions).
-- For large changes, open an issue or discussion first so we can align on API shape.
+Vorlaxen Labs maintains this repository. Public contributions are welcome through issues and pull requests.
 
-## Development setup
+## What to change
+
+| Area | Where |
+| ---- | ----- |
+| String, number, date, array, object, storage, crypto, fn, is | `src/modules/` |
+| Shared helpers | `src/utils/` and `src/core/` |
+| Tests | `tests/` |
+| User docs | `docs/` and `README.md` |
+
+## Develop
+
+Requirements: Node.js **18 or newer** (CI uses Node.js 22) and npm.
 
 ```bash
-git clone https://github.com/vorlaxen-labs/huk-js.git
-cd huk-js
 npm ci
-npm run build
+npm run lint
 npm test
+npm run build
 ```
+
+`npm test` runs the TypeScript check and Jest (unit and integration).
 
 ## Pull requests
 
-1. Branch from `main`.
-2. Keep changes scoped (one feature or fix per PR when possible).
-3. Run before pushing:
+1. Open the pull request against `main`.
+2. Keep each pull request to one logical change.
+3. Run `npm run lint` and `npm test` before you open it.
+4. Update `docs/` or `README.md` when user-facing behavior changes.
+5. Use [Conventional Commits](https://www.conventionalcommits.org/) so [semantic-release](https://github.com/semantic-release/semantic-release) can version the package:
+   - `fix:` for a patch
+   - `feat:` for a minor release
+   - `feat!:` or a `BREAKING CHANGE:` footer for a major release
 
-   ```bash
-   npm run lint
-   npm run build
-   npm test
-   ```
+Publish credentials stay in GitHub Actions. Do not add tokens, `.env` files, or registry passwords to the pull request.
 
-4. Use the [pull request template](.github/pull_request_template.md).
+## Reporting defects
 
-## Code guidelines
+Use a [bug report](https://github.com/vorlaxen-labs/huk-js/issues/new/choose). Include the package version, the module, and a short reproduction.
 
-- Match existing module layout under `src/modules/`.
-- Prefer tree-shakable exports; avoid adding runtime dependencies.
-- Add or update unit tests under `tests/` for behavior you change.
-- Document public API changes in `docs/api-reference.md` when relevant.
+Security problems follow [SECURITY.md](SECURITY.md). Do not file those as public issues.
 
-## Releases
+## Questions before a large change
 
-Maintainers use [semantic-release](https://github.com/semantic-release/semantic-release) via CI. See [docs/PUBLISHING.md](docs/PUBLISHING.md).
-
-## Code of conduct
-
-Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Open an issue before work that changes a public function signature, a package export path, or storage and crypto behavior.

@@ -6,11 +6,14 @@ export class StringSecurity {
    */
   public static mask(str: string, options?: { visibleStart?: number; visibleEnd?: number; char?: string }): string {
     const { visibleStart = 0, visibleEnd = 4, char = '*' } = options || {};
-    if (str.length <= visibleStart + visibleEnd) return str;
-    
-    const start = str.slice(0, visibleStart);
-    const end = str.slice(-visibleEnd);
-    const middle = char.repeat(str.length - (visibleStart + visibleEnd));
+    const startCount = Math.max(0, visibleStart);
+    const endCount = Math.max(0, visibleEnd);
+    if (str.length <= startCount + endCount) return str;
+
+    const start = str.slice(0, startCount);
+    // slice(-0) is slice(0), which would leak the whole string when nothing should stay visible.
+    const end = endCount === 0 ? '' : str.slice(-endCount);
+    const middle = char.repeat(str.length - (startCount + endCount));
     return `${start}${middle}${end}`;
   }
 
@@ -31,5 +34,16 @@ export class StringSecurity {
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     };
     return str.replace(/[&<>"']/g, (tag) => tagsToReplace[tag] || tag);
+  }
+
+  public static unescapeHtml(str: string): string {
+    const entities: Record<string, string> = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&#x27;': "'"
+    };
+    return str.replace(/&(amp|lt|gt|quot|#39|#x27);/g, (m) => entities[m] || m);
+  }
+
+  public static stripHtml(str: string): string {
+    return str.replace(/<[^>]*>/g, '');
   }
 }

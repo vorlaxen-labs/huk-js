@@ -9,4 +9,16 @@ export const object = { ...Transform, ...Query };
 
 export type ObjectModule = typeof object;
 
-export const { clone, merge, get, pick } = object;
+export const {
+  clone,
+  merge,
+  set,
+  stripUndefined,
+  flatten,
+  unflatten,
+  get,
+  has,
+  pick,
+  omit,
+  deepEqual,
+} = object;

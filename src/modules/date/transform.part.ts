@@ -18,5 +18,27 @@ export const dateTransform = {
     if (unit === 'month') d.setDate(1);
     if (unit === 'year') d.setMonth(0, 1);
     return d;
+  },
+
+  endOf: (date: Date | string | number, unit: 'day' | 'month' | 'year'): Date => {
+    const d = new Date(date);
+    if (Number.isNaN(d.getTime())) throw new Error('HuK date.endOf: invalid date');
+    if (unit === 'day')   d.setHours(23, 59, 59, 999);
+    if (unit === 'month') { d.setMonth(d.getMonth() + 1, 0); d.setHours(23, 59, 59, 999); }
+    if (unit === 'year')  { d.setMonth(11, 31); d.setHours(23, 59, 59, 999); }
+    return d;
+  },
+
+  addBusinessDays: (date: Date | string | number, days: number): Date => {
+    const d = new Date(date);
+    if (Number.isNaN(d.getTime())) throw new Error('HuK date.addBusinessDays: invalid date');
+    let remaining = Math.abs(Math.trunc(days));
+    const step = days >= 0 ? 1 : -1;
+    while (remaining > 0) {
+      d.setDate(d.getDate() + step);
+      const day = d.getDay();
+      if (day !== 0 && day !== 6) remaining--;
+    }
+    return d;
   }
 };

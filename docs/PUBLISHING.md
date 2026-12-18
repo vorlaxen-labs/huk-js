@@ -53,7 +53,7 @@ Save, then merge to `main` with a conventional commit (`fix:`, `feat:`, …) so 
 
 ## What CI does
 
-1. **Pull requests:** lint, build, test (`npm run test`), `npm pack --dry-run`.
+1. **Pull requests:** lint, test (`npm run test`), build, `npm pack --dry-run`.
 2. **Push to `main`:** same checks, then **Publish Package** runs semantic-release:
    - Computes next version from commits since last git tag
    - Runs `prepublishOnly` (`build` + `test`) during `npm publish`
